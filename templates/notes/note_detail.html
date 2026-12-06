@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>{{ note.title }}</h2>
+<p>Subject: {{ note.subject }}</p>
+<p>{{ note.content }}</p>
+<p>Important: {{ note.is_important }}</p>
+<p>Created: {{ note.created_at }}</p>
+<p>Updated: {{ note.updated_at }}</p>
+
+<a href="{% url 'note_update' note.pk %}">Edit</a>
+<a href="{% url 'note_delete' note.pk %}">Delete</a>
+{% endblock %}
